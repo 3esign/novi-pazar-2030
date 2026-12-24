@@ -1,0 +1,7 @@
+* text=auto eol=lf
+vendor/** -text
+*.pbf binary
+*.png binary
+*.jpg binary
+*.geojson text eol=lf
+*.json text eol=lf

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Novi Pazar 2021–2030 · plan na terenu</title>
+<meta name="description" content="Plan održivog razvoja Grada Novog Pazara 2021–2030 na 3D mapi: šta plan navodi, gde, i šta je od toga urađeno do decembra 2026.">
+<meta name="author" content="Poturak Munir i Svemir">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="canonical" href="https://3esign.github.io/novi-pazar-2030/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:site_name" content="Novi Pazar 2021–2030">
+<meta property="og:title" content="Novi Pazar 2021–2030 · plan na terenu">
+<meta property="og:description" content="Plan održivog razvoja Grada Novog Pazara na 3D mapi: šta plan navodi, gde, i šta je od toga urađeno do decembra 2026. Poturak Munir i Svemir.">
+<meta property="og:url" content="https://3esign.github.io/novi-pazar-2030/">
+<meta property="og:image" content="https://3esign.github.io/novi-pazar-2030/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23fbfaf6%27 stroke=%27%23c2590c%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="ikone/ikona-180.png">
+<link rel="modulepreload" href="vendor/maplibre-gl/maplibre-gl.mjs">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<style>
+:root{--papir:#fbfaf6;--mastilo:#1f2933;--tiho:#5b6672;--linija:#d9d6cc;--post:#2f6690;--plan:#c2590c;--prob:#b0124a;--senka:0 6px 24px rgba(31,41,51,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mastilo);background:#dfe6dc;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0}
+button,select,summary,label,.cip,.dugme{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mapa{position:absolute;inset:0}
+#ucitava{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 16px;background:rgba(251,250,246,.94);border:1px solid var(--linija);border-radius:999px;font-size:13px;color:var(--tiho);z-index:1;white-space:nowrap}
+.karta{background:var(--papir);border:1px solid var(--linija);border-radius:12px;box-shadow:var(--senka)}
+#levo{position:absolute;top:12px;left:12px;bottom:40px;width:min(360px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;pointer-events:none;z-index:3}
+#levo>*{pointer-events:auto}
+#glava{padding:14px 16px 12px;flex:none}
+#glava h1{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+#glava .pod{margin:2px 0 0;color:var(--tiho);font-size:13px}
+#glava .potpis{margin:8px 0 0;font-size:13px;font-weight:600}
+.red{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--linija);border-radius:999px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--mastilo)}
+.cip i{width:10px;height:10px;border-radius:50%;background:var(--b)}
+#statusi .cip[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.cip b{font-weight:600}
+select,.dugme,input[type=search],input[type=text],input[type=date]{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--linija);border-radius:8px;background:#fff;color:var(--mastilo)}
+select,.dugme{cursor:pointer}
+select{flex:1;min-width:0}
+.dugme[aria-pressed="true"],.cip[aria-pressed="true"].mod{background:var(--mastilo);color:#fff;border-color:var(--mastilo)}
+.dugme:disabled{opacity:.45;cursor:default}
+.dugme.glavno{background:#1d4f91;border-color:#1d4f91;color:#fff}
+#trazenje{position:relative;margin-top:10px}
+#trazi{width:100%}
+#nadjeno{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:min(320px,46vh);overflow:auto;background:#fff;border:1px solid var(--linija);border-radius:10px;box-shadow:var(--senka);z-index:6}
+#nadjeno.ima{display:block}
+#nadjeno button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eeece4;background:none;font:inherit;font-size:13px;padding:7px 10px;cursor:pointer;color:var(--mastilo)}
+#nadjeno button:last-child{border-bottom:0}
+#nadjeno button:hover,#nadjeno button:focus{background:#f3f1ea;outline:none}
+#nadjeno small{display:block;color:var(--tiho);font-size:11.5px}
+#broj{margin:10px 0 0;font-size:12.5px;color:var(--tiho)}
+#legenda{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--linija);font-size:12px;color:var(--tiho);display:grid;gap:3px}
+#legenda .s{display:flex;align-items:center;gap:7px}
+.puna,.prsten{flex:none;width:12px;height:12px;border-radius:50%}
+.puna{background:var(--tiho);border:2px solid #fff;box-shadow:0 0 0 1px var(--tiho)}
+.prsten{border:2.5px solid var(--tiho);background:rgba(91,102,114,.12)}
+#stanjeLegenda{display:none;gap:3px 10px;grid-template-columns:1fr 1fr;margin-top:4px}
+#stanjeLegenda .s i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--b)}
+#skupi{margin-left:auto}
+#glava.skupljen .sklopivo{display:none}
+#mod{flex:0 1 auto;min-height:0;display:none;flex-direction:column;overflow:hidden}
+#mod.otvoren{display:flex}
+#mod>header,#panel>header{display:flex;align-items:flex-start;gap:8px;padding:10px 14px;border-bottom:1px solid var(--linija)}
+#mod>header h2,#panel>header h2{margin:0;font-size:15px;flex:1;min-width:0}
+#modTelo{overflow:auto;padding:10px 14px 12px;-webkit-overflow-scrolling:touch;font-size:13.5px}
+#modTelo p{margin:6px 0}
+#modTelo .mali,.mali{font-size:12.5px;color:var(--tiho)}
+#modTelo details{margin-top:8px;border-top:1px solid var(--linija);padding-top:6px}
+#modTelo summary{cursor:pointer;font-size:13px;font-weight:600}
+#modTelo table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
+#modTelo th{font-weight:600;text-align:right;padding:3px 4px;border-bottom:1px solid var(--linija);color:var(--tiho)}
+#modTelo th:first-child,#modTelo td:first-child{text-align:left}
+#modTelo td{padding:3px 4px;border-bottom:1px solid #eeece4;text-align:right;font-variant-numeric:tabular-nums}
+#modTelo td small{color:var(--tiho);display:block;font-size:11px}
+#modTelo ul{margin:4px 0;padding-left:18px}
+.spisak{display:grid;gap:0;margin:6px 0;border:1px solid var(--linija);border-radius:8px;background:#fff;max-height:240px;overflow:auto}
+.spisak button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid #eeece4;background:none;font:inherit;font-size:13px;padding:6px 9px;cursor:pointer;color:var(--mastilo)}
+.spisak button:last-child{border-bottom:0}
+.spisak button[aria-current="true"]{background:#e8eef7}
+.spisak button span{flex:1}
+.spisak button small{color:var(--tiho);font-size:11.5px;white-space:nowrap}
+.traka{height:6px;border-radius:3px;background:#eceae2;overflow:hidden;margin-top:2px}
+.traka i{display:block;height:100%;background:var(--b,#8a4b12)}
+.tacke{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.tacke i{width:7px;height:7px;border-radius:50%;background:var(--linija)}
+.tacke i.sad{background:var(--mastilo)}
+input[type=range]{width:100%;accent-color:#c2590c}
+.sat{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.skala{height:10px;border-radius:5px;margin:4px 0 2px}
+.x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--tiho);padding:0 4px}
+#panel{position:absolute;top:12px;right:12px;bottom:40px;width:min(400px,calc(100vw - 24px));display:none;flex-direction:column;overflow:hidden;z-index:4}
+#panel.otvoren{display:flex}
+#panel header p{margin:2px 0 0;font-size:12.5px;color:var(--tiho);font-weight:400}
+#lista{overflow:auto;padding:4px 14px 14px;-webkit-overflow-scrolling:touch}
+.stavka{padding:12px 0;border-bottom:1px solid var(--linija)}
+.stavka:last-child{border-bottom:0}
+.stavka h3{margin:0 0 4px;font-size:14.5px;line-height:1.3}
+.oznake{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.oz{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#eceae2;color:var(--tiho)}
+.oz.st{color:#fff;background:var(--b)}
+.stavka p{margin:4px 0;font-size:13.5px}
+.stavka blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--linija);background:#f3f1ea;font-size:13px;border-radius:0 6px 6px 0}
+.stanje{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid var(--linija);font-size:13px}
+.stanje strong{display:inline-flex;align-items:center;gap:6px}
+.stanje strong i{width:9px;height:9px;border-radius:50%;background:var(--b)}
+.stanje ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+.veza{border:0;background:none;font:inherit;font-size:12.5px;color:#1d4f91;text-decoration:underline;cursor:pointer;padding:0}
+a{color:#1d4f91}
+#dno{position:absolute;left:0;right:0;bottom:0;padding:4px 10px calc(4px + env(safe-area-inset-bottom));font-size:11px;color:#3d4650;background:rgba(251,250,246,.86);display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+#dno button{border:0;background:none;font:inherit;color:#1d4f91;text-decoration:underline;cursor:pointer;padding:0}
+dialog{border:1px solid var(--linija);border-radius:12px;max-width:min(620px,calc(100vw - 24px));max-height:86vh;padding:0;color:var(--mastilo);background:var(--papir);box-shadow:var(--senka)}
+dialog::backdrop{background:rgba(31,41,51,.4)}
+dialog .u{padding:16px 18px;overflow:auto;max-height:86vh}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog h3{margin:14px 0 4px;font-size:14px}
+dialog p,dialog li{font-size:13.5px}
+dialog table{border-collapse:collapse;font-size:13px;width:100%}
+dialog td{padding:3px 6px;border-bottom:1px solid var(--linija)}
+dialog td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#greska{display:none;position:absolute;inset:auto 12px 44px 12px;padding:10px 12px;background:#fff4f2;border:1px solid #e7b4aa;border-radius:8px;font-size:13px;z-index:7}
+#poruka{display:none;position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:7px 14px;background:var(--mastilo);color:#fff;border-radius:999px;font-size:13px;z-index:8;max-width:calc(100vw - 24px);text-align:center}
+.maplibregl-ctrl-bottom-right{bottom:30px}
+@media (min-width:721px){body.panel-otvoren .maplibregl-ctrl-bottom-right{right:412px}}
+body.postavljanje .maplibregl-canvas{cursor:crosshair}
+@media (max-width:720px){
+  /* telefon: zaglavlje gore, režimi i stavke u donjem listu koji se povlači (nizak / srednji / visok) */
+  #levo{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));bottom:auto;width:auto}
+  #glava{padding:10px 12px}
+  #glava h1{font-size:16px}
+  #glava .pod{display:none}
+  #glava .potpis{margin-top:2px;font-size:12px}
+  #glava .sklopivo{max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px);overflow:auto}
+  select,.dugme,input[type=search],input[type=text],input[type=date]{font-size:16px;min-height:42px}
+  .cip{min-height:38px;padding:6px 13px;font-size:14px}
+  #modovi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px 0;padding:0 12px}
+  #modovi::-webkit-scrollbar{display:none}
+  #modovi .cip{flex:none}
+  #nadjeno{max-height:min(300px,36vh);max-height:min(300px,36dvh)}
+  #nadjeno button{padding:10px 12px;font-size:15px}
+  #nadjeno small{font-size:12.5px}
+  .x{min-width:44px;min-height:44px;margin:-10px -10px -10px 0}
+  .veza{padding:6px 0;font-size:13.5px}
+  #mod,#panel{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);transition:max-height .22s ease}
+  #mod{max-height:46vh;max-height:46dvh;z-index:4}
+  #panel{max-height:56vh;max-height:56dvh;z-index:5}
+  #mod.visok,#panel.visok{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-top))}
+  #mod.nizak,#panel.nizak{max-height:calc(var(--glava,54px) + env(safe-area-inset-bottom))}
+  #mod>header,#panel>header{position:relative;flex:none;padding-top:17px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  #mod>header::before,#panel>header::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#c9c5b8}
+  .nizak>header h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nizak>header p{display:none}
+  #modTelo,#lista{overscroll-behavior:contain}
+  #modTelo label{display:flex;align-items:center;gap:8px;min-height:34px}
+  .spisak{max-height:190px}
+  .spisak button{padding:10px;font-size:14.5px}
+  #dno{flex-wrap:nowrap;white-space:nowrap;gap:12px;padding:2px calc(10px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+  #dno .dugo{display:none}
+  #dno button{margin:-9px 0 -9px auto;padding:13px 4px 13px 12px}
+  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:calc(32px + var(--dno,0px) + env(safe-area-inset-bottom))}
+  .maplibregl-ctrl-group button{width:40px;height:40px}
+  body.ctrl-skriven .maplibregl-ctrl-bottom-right,body.ctrl-skriven .maplibregl-ctrl-bottom-left{display:none}
+  body.mod-otvoren #dno,body.panel-otvoren #dno{display:none}
+  #poruka{top:calc(14px + env(safe-area-inset-top))}
+  dialog{max-height:88vh;max-height:88dvh}
+  dialog .u{max-height:88vh;max-height:88dvh;padding:14px}
+}
+</style>
+</head>
+<body>
+<div id="mapa" aria-label="3D mapa Novog Pazara"></div>
+<div id="ucitava" role="status">Učitavam mapu…</div>
+
+<div id="levo">
+  <section id="glava" class="karta">
+    <div style="display:flex;align-items:flex-start;gap:8px">
+      <div>
+        <h1>Novi Pazar 2021–2030</h1>
+        <p class="pod">Plan održivog razvoja Grada, postavljen na teren</p>
+        <p class="potpis">Poturak Munir i Svemir</p>
+      </div>
+      <button id="skupi" class="dugme" aria-expanded="true">Filteri</button>
+    </div>
+    <div id="trazenje">
+      <input id="trazi" type="search" placeholder="Traži stavku, mesto ili ustanovu" autocomplete="off" aria-label="Pretraga po nazivu" aria-controls="nadjeno">
+      <div id="nadjeno" role="listbox"></div>
+    </div>
+    <div class="red" id="modovi">
+      <button class="cip mod" data-mod="tura" aria-pressed="false">Tura</button>
+      <button class="cip mod" data-mod="sunce" aria-pressed="false">Sunce</button>
+      <button class="cip mod" data-mod="gas" aria-pressed="false">Gas</button>
+      <button class="cip mod" data-mod="postavi" aria-pressed="false">Postavi tačku</button>
+    </div>
+    <div class="sklopivo">
+      <div class="red" id="statusi"></div>
+      <div class="red">
+        <select id="tema" aria-label="Tema"><option value="">Sve teme</option></select>
+        <button class="dugme" id="poStanju" aria-pressed="false" title="Planirane stavke oboj prema onome što je nađeno u javnim izvorima do 24.12.2026.">Stanje 2026</button>
+        <button class="dugme" id="pogled" aria-pressed="true">3D</button>
+      </div>
+      <p id="broj" aria-live="polite"></p>
+      <div id="legenda">
+        <div class="s"><span class="puna"></span> tačan položaj objekta</div>
+        <div class="s"><span class="prsten"></span> približno: naselje, ulica ili kraj koji plan navodi (broj = koliko stavki; izbliza se razvlače u kružiće)</div>
+        <div id="stanjeLegenda"></div>
+      </div>
+    </div>
+  </section>
+  <section id="mod" class="karta" aria-live="polite">
+    <header><h2 id="modNaslov"></h2><button class="x" id="modZatvori" aria-label="Zatvori">×</button></header>
+    <div id="modTelo"></div>
+  </section>
+</div>
+
+<aside id="panel" class="karta" aria-label="Stavke na izabranom mestu">
+  <header><div style="flex:1;min-width:0"><h2 id="panelNaslov"></h2><p id="panelPod"></p></div><button class="x" id="zatvori" aria-label="Zatvori">×</button></header>
+  <div id="lista"></div>
+</aside>
+
+<div id="greska" role="alert"></div>
+<div id="poruka" role="status"></div>
+
+<footer id="dno">
+  <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span class="dugo"> contributors (ODbL)</span></span>
+  <span><span class="dugo">Teren: </span>Copernicus DEM<span class="dugo"> GLO-30 (<a href="https://github.com/3esign/novi-pazar-2030/blob/main/IZVORI.md" target="_blank" rel="noopener">navođenje</a>)</span></span>
+  <span class="dugo"><a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a></span>
+  <button id="oMapi">O mapi<span class="dugo">, brojevi i granice</span></button>
+</footer>
+
+<dialog id="oDijalog"><div class="u">
+  <h2>O mapi</h2>
+  <p>Ovo je <em>Plan održivog razvoja Grada Novog Pazara 2021–2030</em> pročitan red po red i postavljen na teren. Plan je izradila radna grupa Grada, čiji je koordinator bio Munir Poturak. Popis mesta, koordinate, proveru stanja i mapu izradio je Svemir.</p>
+  <h3>Šta je na mapi</h3>
+  <table id="brojevi"></table>
+  <h3>Kako čitati</h3>
+  <ul>
+    <li><strong>Puna tačka</strong> stoji na samom objektu. <strong>Prsten</strong> stoji na naselju, ulici ili kraju koji plan navodi, jer tačan položaj nije poznat. Prsten nije položaj objekta. Izbliza se prsten razvlači u prazne kružiće, po jedan za svaku stavku; ni oni nisu položaj objekta.</li>
+    <li><strong>Nije nađen javni trag</strong> znači da javni izvor nije nađen. To ne znači da posao nije urađen.</li>
+    <li>Svaka stavka nosi broj linije u izvučenom tekstu plana i kratak citat, a stanje 2026 nosi izvore sa datumom.</li>
+    <li>Zapisi bez tačke nisu izostavljeni: nalaze se u pretrazi i u <a href="data/bez_mesta.json">data/bez_mesta.json</a> sa razlogom. Režim <em>Postavi tačku</em> služi da im ljudi koji poznaju grad daju položaj.</li>
+    <li><strong>Zgrade</strong> su otisci iz OpenStreetMap-a. Visina je pretpostavka (podatak o spratnosti postoji za 19 od 23.788 zgrada), a u 59 od 98 naselja zgrade nisu ucrtane.</li>
+    <li><strong>Sunce</strong> računa senku reljefa, bez zgrada, drveća, magle i oblaka. <strong>Gas</strong> je račun emisija na dimnjaku iz brojeva plana, ne model kvaliteta vazduha.</li>
+  </ul>
+  <h3>Telefon i rad bez mreže</h3>
+  <p>Mapu možeš dodati na početni ekran telefona (meni pregledača, „Dodaj na početni ekran“). Ono što si jednom otvorio ostaje na uređaju. Dugme ispod preuzima celu mapu (oko 15 MB), pa radi i na terenu bez signala.</p>
+  <p><button class="dugme" id="oflajn">Sačuvaj celu mapu na uređaj</button> <span id="oflajnStanje" class="mali" aria-live="polite"></span></p>
+  <p class="mali">Dugme za položaj na mapi koristi lokaciju uređaja samo za prikaz na ekranu; ne šalje se nikuda.</p>
+  <h3>Izvori i licence</h3>
+  <p>Koordinate, putevi, ulice, zgrade, reke, pruga, dalekovodi i granica: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, pod licencom ODbL. Kod: MIT. Mapa ne koristi nijedan spoljni servis pri otvaranju; sve se učitava sa ove adrese.</p>
+  <p class="mali">Teren: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+  <p>Sva navođenja, kod i podaci: <a href="https://github.com/3esign/novi-pazar-2030" target="_blank" rel="noopener">github.com/3esign/novi-pazar-2030</a> (<a href="https://github.com/3esign/novi-pazar-2030/blob/main/IZVORI.md" target="_blank" rel="noopener">izvori i licence</a>).</p>
+  <p style="text-align:right;margin:12px 0 0;position:sticky;bottom:-16px;background:var(--papir);padding:8px 0"><button class="dugme" id="oZatvori">Zatvori</button></p>
+</div></dialog>
+
+<script type="module" src="app/glavno.js"></script>
+<noscript>Mapa traži JavaScript. Podaci su dostupni u folderu <a href="data/">data</a>.</noscript>
+</body>
+</html>

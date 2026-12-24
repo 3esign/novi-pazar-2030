@@ -1,0 +1,66 @@
+{
+ "izvor": "Copernicus DEM GLO-30 (COG, 1 lucna sekunda)",
+ "ploce": [
+  "Copernicus_DSM_COG_10_N42_00_E019_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N42_00_E020_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N42_00_E021_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N43_00_E019_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N43_00_E020_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N43_00_E021_00_DEM.tif"
+ ],
+ "kvant_m": 1.0,
+ "zum": [
+  8,
+  12
+ ],
+ "po_zumu": {
+  "8": {
+   "plocica": 2,
+   "teren_bajtova": 176025,
+   "reljef_bajtova": 17997,
+   "px_m": 446.7,
+   "h_min": 72.9,
+   "h_max": 2531.9
+  },
+  "9": {
+   "plocica": 4,
+   "teren_bajtova": 331529,
+   "reljef_bajtova": 30760,
+   "px_m": 223.4,
+   "h_min": 179.8,
+   "h_max": 2481.7
+  },
+  "10": {
+   "plocica": 9,
+   "teren_bajtova": 654967,
+   "reljef_bajtova": 57798,
+   "px_m": 111.4,
+   "h_min": 176.4,
+   "h_max": 2143.7
+  },
+  "11": {
+   "plocica": 25,
+   "teren_bajtova": 1459634,
+   "reljef_bajtova": 133674,
+   "px_m": 55.8,
+   "h_min": 344.6,
+   "h_max": 2149.6
+  },
+  "12": {
+   "plocica": 64,
+   "teren_bajtova": 2797747,
+   "reljef_bajtova": 301565,
+   "px_m": 27.9,
+   "h_min": 371.7,
+   "h_max": 2009.4
+  }
+ },
+ "horizont": {
+  "sirina": 420,
+  "visina": 425,
+  "korak_m": 125.7,
+  "azimuta": 27,
+  "skala_step": 0.5,
+  "bajtova": 2517474
+ }
+}

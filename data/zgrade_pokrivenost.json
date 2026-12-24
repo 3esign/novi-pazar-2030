@@ -1,0 +1,556 @@
+{
+ "zgrada": 23788,
+ "osm_baza_zgrade": "2026-06-01T08:52:28Z",
+ "visina_iz": {
+  "pretpostavka": 23769,
+  "building:levels": 15,
+  "height": 4
+ },
+ "najcesce_vrste": {
+  "yes": 21496,
+  "house": 1557,
+  "commercial": 201,
+  "apartments": 174,
+  "mosque": 94,
+  "church": 42,
+  "industrial": 40,
+  "greenhouse": 29
+ },
+ "naselja": 98,
+ "naselja_bez_zgrade_u_700m": 59,
+ "naselja_sa_manje_od_10": 25,
+ "stanovnika_2011_u_naseljima_bez_zgrade": 8600,
+ "najveca_naselja_bez_zgrade": [
+  [
+   "Sebečevo",
+   886
+  ],
+  [
+   "Sitniče",
+   876
+  ],
+  [
+   "Muhovo",
+   705
+  ],
+  [
+   "Janča",
+   526
+  ],
+  [
+   "Kruševo",
+   425
+  ],
+  [
+   "Lukare",
+   415
+  ],
+  [
+   "Žunjeviće",
+   363
+  ],
+  [
+   "Savci",
+   330
+  ]
+ ],
+ "ulica": 6357,
+ "ulica_sa_imenom": 4093,
+ "razlicitih_imena": 1010,
+ "bajtova": {
+  "zgrade": 1218271,
+  "ulice": 1892493
+ },
+ "po_naselju": [
+  {
+   "naziv": "Aluloviće",
+   "st2011": 314,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Bajevica",
+   "st2011": 537,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Banja",
+   "st2011": 566,
+   "zgrada_u_700m": 130
+  },
+  {
+   "naziv": "Bare",
+   "st2011": 39,
+   "zgrada_u_700m": 19
+  },
+  {
+   "naziv": "Batnjik",
+   "st2011": 79,
+   "zgrada_u_700m": 11
+  },
+  {
+   "naziv": "Bekova",
+   "st2011": 79,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Bele Vode",
+   "st2011": 893,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Boturovina",
+   "st2011": 198,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Brđani",
+   "st2011": 137,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Brestovo",
+   "st2011": null,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Varevo",
+   "st2011": 604,
+   "zgrada_u_700m": 489
+  },
+  {
+   "naziv": "Vever",
+   "st2011": 9,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Vidovo",
+   "st2011": 91,
+   "zgrada_u_700m": 3
+  },
+  {
+   "naziv": "Vitkviće",
+   "st2011": 36,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Vojkoviće",
+   "st2011": 20,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Vojniće",
+   "st2011": 197,
+   "zgrada_u_700m": 19
+  },
+  {
+   "naziv": "Vranovina",
+   "st2011": 284,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Vučiniće",
+   "st2011": 146,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Vučja Lokva",
+   "st2011": 7,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Golice",
+   "st2011": 48,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Gornja Tušimlja",
+   "st2011": 18,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Goševo",
+   "st2011": 30,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Građanoviće",
+   "st2011": 11,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Gračane",
+   "st2011": 19,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Grubetiće",
+   "st2011": 148,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Deževa",
+   "st2011": 288,
+   "zgrada_u_700m": 3
+  },
+  {
+   "naziv": "Dojinoviće",
+   "st2011": 49,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Dolac",
+   "st2011": 66,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Doljani",
+   "st2011": 127,
+   "zgrada_u_700m": 15
+  },
+  {
+   "naziv": "Dragočevo",
+   "st2011": 86,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Dramiće",
+   "st2011": 50,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Žunjeviće",
+   "st2011": 363,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Zabrđe",
+   "st2011": 41,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Zlatare",
+   "st2011": 9,
+   "zgrada_u_700m": 4
+  },
+  {
+   "naziv": "Ivanča",
+   "st2011": 1038,
+   "zgrada_u_700m": 100
+  },
+  {
+   "naziv": "Izbice",
+   "st2011": 1596,
+   "zgrada_u_700m": 4
+  },
+  {
+   "naziv": "Jablanica",
+   "st2011": 17,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Javor",
+   "st2011": 9,
+   "zgrada_u_700m": 4
+  },
+  {
+   "naziv": "Janča",
+   "st2011": 526,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Jova",
+   "st2011": 15,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Kašalj",
+   "st2011": 19,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Kovačevo",
+   "st2011": 240,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Kožlje",
+   "st2011": 577,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Koprivica",
+   "st2011": 86,
+   "zgrada_u_700m": 4
+  },
+  {
+   "naziv": "Kosuriće",
+   "st2011": 90,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Kruševo",
+   "st2011": 425,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Kuzmičevo",
+   "st2011": 99,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Leča",
+   "st2011": 327,
+   "zgrada_u_700m": 2
+  },
+  {
+   "naziv": "Lopužnje",
+   "st2011": 36,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Lukare",
+   "st2011": 415,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Lukarsko Goševo",
+   "st2011": 757,
+   "zgrada_u_700m": 2
+  },
+  {
+   "naziv": "Lukocrevo",
+   "st2011": 132,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Miščiće",
+   "st2011": 202,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Mur",
+   "st2011": 4169,
+   "zgrada_u_700m": 14
+  },
+  {
+   "naziv": "Muhovo",
+   "st2011": 705,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Negotinac",
+   "st2011": 10,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Odojeviće",
+   "st2011": 15,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Osaonica",
+   "st2011": 146,
+   "zgrada_u_700m": 5
+  },
+  {
+   "naziv": "Osoje",
+   "st2011": 1686,
+   "zgrada_u_700m": 117
+  },
+  {
+   "naziv": "Oholje",
+   "st2011": 134,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pavlje",
+   "st2011": 134,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Paralovo",
+   "st2011": 1333,
+   "zgrada_u_700m": 32
+  },
+  {
+   "naziv": "Pasiji Potok",
+   "st2011": 13,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pilareta",
+   "st2011": 6,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pobrđe",
+   "st2011": 2889,
+   "zgrada_u_700m": 712
+  },
+  {
+   "naziv": "Požega",
+   "st2011": 513,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Požežina",
+   "st2011": 144,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Polokce",
+   "st2011": 82,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pope",
+   "st2011": 69,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Postenje",
+   "st2011": 3930,
+   "zgrada_u_700m": 520
+  },
+  {
+   "naziv": "Prćenova",
+   "st2011": 177,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pusta Tušimlja",
+   "st2011": 18,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Pustovlah",
+   "st2011": 6,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Radaljica",
+   "st2011": 99,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Rajetiće",
+   "st2011": 30,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Rajkoviće",
+   "st2011": 17,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Rajčinoviće",
+   "st2011": 659,
+   "zgrada_u_700m": 2
+  },
+  {
+   "naziv": "Rajčinovićka Trnava",
+   "st2011": 189,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Rakovac",
+   "st2011": 7,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Rast",
+   "st2011": 50,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Sebečevo",
+   "st2011": 886,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Sitniče",
+   "st2011": 876,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Skukovo",
+   "st2011": 17,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Slatina",
+   "st2011": 254,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Smilov Laz",
+   "st2011": 0,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Srednja Tušimlja",
+   "st2011": 14,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Stradovo",
+   "st2011": 12,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Sudsko selo",
+   "st2011": 67,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Tenkovo",
+   "st2011": 75,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Trnava",
+   "st2011": 946,
+   "zgrada_u_700m": 2
+  },
+  {
+   "naziv": "Tunovo",
+   "st2011": 90,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Hotkovo",
+   "st2011": 282,
+   "zgrada_u_700m": 163
+  },
+  {
+   "naziv": "Cokoviće",
+   "st2011": 7,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Čašić Dolac",
+   "st2011": 177,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Savci",
+   "st2011": 330,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Šaronje",
+   "st2011": 299,
+   "zgrada_u_700m": 0
+  },
+  {
+   "naziv": "Štitare",
+   "st2011": 100,
+   "zgrada_u_700m": 1
+  },
+  {
+   "naziv": "Pazarište (Trgovište) – arheološki lokalitet",
+   "st2011": null,
+   "zgrada_u_700m": 15
+  }
+ ]
+}
